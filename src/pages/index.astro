@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import GridBackground from '../components/GridBackground.astro';
 import TuiWindow from '../components/TuiWindow.astro';
 
 const persona = {
@@ -134,76 +133,56 @@ const icons: Record<string, string> = {
 ---
 
 <Layout title={`${persona.name} - ${persona.title}`} description={persona.intro}>
-  <!-- Static blueprint-grid background -->
-  <GridBackground />
-
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-[#ececf1]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="/" class="text-lg font-bold text-[#0d0d0d] hover:text-[#5b5bf5] transition-colors">
-        {persona.name}
-      </a>
+  <nav class="site-nav">
+    <div class="site-nav-bar">
+      <a href="/" class="site-brand">{persona.name}</a>
 
       <!-- Desktop Nav -->
-      <ul class="hidden md:flex items-center gap-8">
+      <ul class="nav-list">
         {navItems.map(item => (
           <li>
-            <a
-              href={item.href}
-              class="text-sm text-[#6b6b6b] hover:text-[#5b5bf5] transition-colors duration-300 tracking-wider"
-            >
-              {item.name}
-            </a>
+            <a href={item.href} class="nav-link">{item.name}</a>
           </li>
         ))}
       </ul>
 
       <!-- Mobile menu button -->
-      <button id="menu-btn" class="md:hidden p-2 text-[#0d0d0d] hover:text-[#5b5bf5] transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" set:html={icons.menu} />
+      <button id="menu-btn" class="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" set:html={icons.menu} />
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden md:hidden px-4 sm:px-6 pb-4 max-h-[70vh] overflow-y-auto">
-      <ul class="flex flex-col gap-4">
+    <div id="mobile-menu" class="hidden md:hidden pb-2">
+      <ul>
         {navItems.map(item => (
           <li>
-            <a
-              href={item.href}
-              class="text-sm text-[#6b6b6b] hover:text-[#5b5bf5] transition-colors block tracking-wider"
-            >
-              {item.name}
-            </a>
+            <a href={item.href}>{item.name}</a>
           </li>
         ))}
       </ul>
     </div>
   </nav>
 
-  <main class="relative z-10 pt-20">
+  <main class="site-main">
     <!-- Hero Section -->
-    <section id="about" class="min-h-[90vh] flex items-center px-4 sm:px-6 py-12 md:py-20 relative">
-      <div class="max-w-7xl mx-auto w-full">
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <!-- Left: Personal Info -->
-          <div class="stagger-children order-1">
-            <p class="text-[#5b5bf5] text-sm tracking-[0.3em] mb-6 uppercase">Welcome to my portfolio</p>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-[#0d0d0d] mb-6 leading-[1.1]">
+    <section id="about" class="hero plate-paper">
+      <div class="plate-inner">
+        <div class="hero-grid">
+          <div class="stagger-children">
+            <p class="hero-eyebrow">Welcome to my portfolio</p>
+            <h1 class="hero-title">
               Hello, I'm<br />
               <span class="gradient-text">{persona.name}</span>
             </h1>
-            <p class="text-lg sm:text-xl md:text-2xl text-[#3d3d3d] mb-8 leading-relaxed">
-              {persona.title}
-            </p>
-            <p class="text-[#6b6b6b] mb-8 sm:mb-12 leading-relaxed">
-              {persona.intro}
-            </p>
-            <div class="flex items-center gap-4 sm:gap-6">
+            <p class="hero-role">{persona.title}</p>
+            <p class="hero-intro">{persona.intro}</p>
+            <div class="social-row">
               {persona.socials.map(social => (
                 <a
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="p-3 rounded-xl bg-white border border-[#ececf1] text-[#3d3d3d] hover:text-[#5b5bf5] hover:border-[#5b5bf5] transition-all duration-300 hover:scale-110"
+                  class="social-box"
                   aria-label={social.name}
                   set:html={icons[social.icon]}
                 />
@@ -212,75 +191,70 @@ const icons: Record<string, string> = {
           </div>
 
           <!-- Right: Simulated TUI session -->
-          <div class="order-2 flex lg:justify-start lg:ml-12 min-w-0">
-            <TuiWindow />
+          <div class="min-w-0">
+            <div class="specimen-stage">
+              <TuiWindow />
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-
     <!-- Skills Marquee Section -->
-    <section id="skills" class="py-16 relative overflow-hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0d0d0d] text-center mb-4">SKILLS</h2>
-        <p class="text-[#6b6b6b] text-center">Technologies I work with</p>
+    <section id="skills" class="plate plate-paper overflow-hidden">
+      <div class="plate-inner">
+        <h2 class="plate-head">SKILLS</h2>
+        <p class="plate-lead">Technologies I work with</p>
       </div>
 
       <!-- Marquee Container (auto-scrolls by default; mouse-draggable) -->
       <div id="skills-marquee" class="marquee-scroll relative overflow-x-auto overflow-y-hidden py-2 cursor-grab">
         <div class="flex gap-4 flex-nowrap marquee-track select-none">
           {persona.skills.map((skill) => (
-            <div class="skill-card flex flex-col items-center gap-3 px-4 py-4 md:px-5 md:py-5 bg-white border border-[#ececf1] rounded-xl min-w-[96px] md:min-w-[120px] shrink-0">
+            <div class="skill-card flex flex-col items-center gap-3 px-4 py-4 md:px-5 md:py-5 min-w-[96px] md:min-w-[120px] shrink-0">
               <img
                 src={`/skills/${skill.icon}.svg`}
                 alt={skill.name}
-                class="w-12 h-12 md:w-16 md:h-16 object-contain pointer-events-none"
+                class="w-12 h-12 md:w-14 md:h-14 object-contain pointer-events-none"
                 onerror={`this.src='/skills/${skill.icon}.png'`}
               />
-              <span class="text-sm text-[#3d3d3d] font-medium">{skill.name}</span>
+              <span>{skill.name}</span>
             </div>
           ))}
           {/* Second copy - for seamless loop */}
           <div class="flex gap-4 shrink-0" aria-hidden="true">
             {persona.skills.map((skill) => (
-              <div class="skill-card flex flex-col items-center gap-3 px-4 py-4 md:px-5 md:py-5 bg-white border border-[#ececf1] rounded-xl min-w-[96px] md:min-w-[120px]">
+              <div class="skill-card flex flex-col items-center gap-3 px-4 py-4 md:px-5 md:py-5 min-w-[96px] md:min-w-[120px]">
                 <img
                   src={`/skills/${skill.icon}.svg`}
                   alt={skill.name}
-                  class="w-12 h-12 md:w-16 md:h-16 object-contain pointer-events-none"
+                  class="w-12 h-12 md:w-14 md:h-14 object-contain pointer-events-none"
                   onerror={`this.src='/skills/${skill.icon}.png'`}
                 />
-                <span class="text-sm text-[#3d3d3d] font-medium">{skill.name}</span>
+                <span>{skill.name}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      <div class="section-divider mt-16 max-w-4xl mx-auto"></div>
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="py-20 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0d0d0d] text-center mb-4">EDUCATION</h2>
-        <p class="text-[#6b6b6b] text-center mb-12">My academic background</p>
+    <section id="education" class="plate plate-ink">
+      <div class="plate-inner">
+        <h2 class="plate-head">EDUCATION</h2>
+        <p class="plate-lead">My academic background</p>
 
-        <div class="space-y-6">
-          {persona.education.map((edu, i) => (
-            <div class="glow-card">
-              <div class="card p-6 relative">
-                <div class="flex flex-col md:flex-row md:items-center gap-4">
-                  <div class="flex-1">
-                    <span class="text-[#8a8a8a] text-sm font-medium">{edu.period}</span>
-                    <h3 class="text-xl font-bold text-[#0d0d0d] mt-2">{edu.degree}</h3>
-                    <div class="text-[#5b5bf5] mt-1">{edu.school}</div>
-                  </div>
-                  <div class="text-[#6b6b6b] text-sm leading-relaxed md:text-right max-w-md">
-                    {edu.description}
-                  </div>
+        <div class="edu-list">
+          {persona.education.map((edu) => (
+            <div class="edu-row">
+              <div class="edu-row-inner">
+                <div>
+                  <span class="edu-period">{edu.period}</span>
+                  <h3 class="edu-degree">{edu.degree}</h3>
+                  <div class="edu-school">{edu.school}</div>
                 </div>
+                <div class="edu-desc">{edu.description}</div>
               </div>
             </div>
           ))}
@@ -289,122 +263,100 @@ const icons: Record<string, string> = {
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-20 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0d0d0d] text-center mb-4">PROJECTS</h2>
-        <p class="text-[#6b6b6b] text-center mb-12">Things I've built</p>
+    <section id="projects" class="plate plate-paper">
+      <div class="plate-inner">
+        <h2 class="plate-head">PROJECTS</h2>
+        <p class="plate-lead">Things I've built</p>
 
-        <div class="space-y-8">
+        <div class="projects-grid">
           {persona.projects.map((project) => (
-            <div class="glow-card">
-              <div class="card p-6 md:p-8">
-                <!-- Header -->
-                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
-                  <div>
-                    <h3 class="text-xl md:text-2xl font-bold text-[#0d0d0d]">{project.name}</h3>
-                    <p class="text-[#5b5bf5] text-sm mt-1">{project.tag}</p>
-                  </div>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5b5bf5]/10 text-[#5b5bf5] text-sm hover:bg-[#5b5bf5]/20 transition-colors shrink-0"
-                  >
-                    <span class="w-4 h-4" set:html={icons.externalLink} />
-                    Live Demo
-                  </a>
+            <article class="passport">
+              <div class="passport-head">
+                <div>
+                  <h3 class="passport-title">{project.name}</h3>
+                  <p class="passport-tag">{project.tag}</p>
                 </div>
-
-                <!-- Tech Tags -->
-                <div class="flex flex-wrap gap-2 mb-5">
-                  {project.tech.map((t) => (
-                    <span class="px-2.5 py-1 bg-black/[0.03] text-[#3d3d3d] text-xs rounded-md border border-[#ececf1]">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <!-- Bullet Points -->
-                <ul class="space-y-2.5">
-                  {project.bullets.map((bullet) => (
-                    <li class="flex items-start gap-3 text-[#6b6b6b] text-sm leading-relaxed">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#5b5bf5] mt-2 shrink-0" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <!-- Highlight -->
-                <div class="mt-5 pt-4 border-t border-[#ececf1] flex items-center gap-2 text-[#5b5bf5] text-sm">
-                  <span class="w-4 h-4" set:html={icons.arrow} />
-                  {project.highlight}
-                </div>
+                <a href={project.url} target="_blank" rel="noopener noreferrer" class="passport-live">
+                  <span set:html={icons.externalLink} />
+                  Live Demo
+                </a>
               </div>
-            </div>
+
+              <div class="passport-tech">
+                {project.tech.map((t) => (
+                  <span class="tech-chip">{t}</span>
+                ))}
+              </div>
+
+              <ul class="passport-bullets">
+                {project.bullets.map((bullet) => (
+                  <li>
+                    <span class="bullet-mark" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="passport-foot">
+                <span set:html={icons.arrow} />
+                {project.highlight}
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
 
     <!-- Internship Section -->
-    <section id="internship" class="py-20 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0d0d0d] text-center mb-4">INTERNSHIP</h2>
-        <p class="text-[#6b6b6b] text-center mb-12">My internship experience</p>
+    <section id="internship" class="plate plate-paper">
+      <div class="plate-inner">
+        <h2 class="plate-head">INTERNSHIP</h2>
+        <p class="plate-lead">My internship experience</p>
 
-        <div class="glow-card">
-          <div class="card p-6 md:p-8">
-            {persona.experience.map((exp) => (
-              <div>
-                <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 mb-4">
-                  <span class="text-[#8a8a8a] text-sm font-medium">{exp.period}</span>
-                  <div class="h-[1px] flex-1 bg-[#ececf1] hidden md:block"></div>
-                </div>
-                <h3 class="text-xl md:text-2xl font-bold text-[#0d0d0d]">{exp.role}</h3>
-                <div class="text-[#5b5bf5] mt-1">{exp.company}</div>
-                <ul class="space-y-2.5 mt-5">
-                  {exp.bullets.map((bullet) => (
-                    <li class="flex items-start gap-3 text-[#6b6b6b] text-sm leading-relaxed">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#5b5bf5] mt-2 shrink-0" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
+        <div class="intern-sheet">
+          {persona.experience.map((exp) => (
+            <div>
+              <div class="intern-period-row">
+                <span>{exp.period}</span>
+                <div class="period-rule" aria-hidden="true"></div>
               </div>
-            ))}
-          </div>
+              <h3 class="intern-role">{exp.role}</h3>
+              <div class="intern-company">{exp.company}</div>
+              <ul class="intern-bullets">
+                {exp.bullets.map((bullet) => (
+                  <li>
+                    <span class="bullet-mark" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 sm:px-6 relative">
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="bg-orb bg-orb-violet w-[220px] h-[220px] md:w-[300px] md:h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-      </div>
-
-      <div class="max-w-2xl mx-auto text-center relative z-10">
-        <h2 class="text-3xl md:text-4xl font-bold text-[#0d0d0d] mb-4">GET IN TOUCH</h2>
-        <p class="text-[#6b6b6b] mb-12 leading-relaxed">
+    <section id="contact" class="plate plate-blue">
+      <div class="plate-inner">
+        <h2 class="plate-head">GET IN TOUCH</h2>
+        <p class="plate-lead contact-lead">
           I'm always open to discussing new projects, creative ideas,<br class="hidden md:block" />
           or opportunities to be part of your visions.
         </p>
 
-        <a
-          href="mailto:kaiwen.yao.ie@gmail.com"
-          class="inline-flex items-center gap-3 px-8 py-4 bg-[#0d0d0d] text-white font-semibold rounded-xl hover:bg-[#5b5bf5] transition-all duration-300 hover:scale-105"
-        >
+        <a href="mailto:kaiwen.yao.ie@gmail.com" class="contact-cta">
           <span set:html={icons.mail} />
           Say Hello
         </a>
 
-        <div class="flex items-center justify-center gap-6 mt-12">
+        <div class="contact-socials">
           {persona.socials.map(social => (
             <a
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[#6b6b6b] hover:text-[#5b5bf5] transition-colors duration-300 hover:scale-110"
+              class="social-box"
               aria-label={social.name}
               set:html={icons[social.icon]}
             />
@@ -414,14 +366,10 @@ const icons: Record<string, string> = {
     </section>
 
     <!-- Footer -->
-    <footer class="py-8 px-4 sm:px-6 border-t border-[#ececf1]">
-      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-[#6b6b6b] text-sm">
-          © {new Date().getFullYear()} Kaiwen Yao. All rights reserved.
-        </p>
-        <p class="text-[#6b6b6b] text-sm">
-          Built with <span class="text-[#5b5bf5]">Astro</span> + <span class="text-[#4338ca]">Tailwind CSS</span>
-        </p>
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <p>© {new Date().getFullYear()} Kaiwen Yao. All rights reserved.</p>
+        <p>Built with <span class="accent">Astro</span> + <span class="accent">Tailwind CSS</span></p>
       </div>
     </footer>
   </main>
